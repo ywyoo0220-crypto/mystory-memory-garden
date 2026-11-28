@@ -349,7 +349,7 @@ function AnswerFlow() {
   if (done) {
     const first = answers.find((a) => a.trim()) ?? "";
     return (
-      <main className="px-6 pt-12">
+      <main className="px-6 pt-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
         <p className="text-body font-medium">기록했어요.</p>
         <h1 className="mt-2 font-serif text-title">이야기 하나가 쌓였어요.</h1>
         <article className="ms-fill category-surface mt-8 rounded-[32px] p-6 pb-8" style={{ ...catVars(cat.id), "--fill-bg": c.bg, "--fill-fg": c.fg } as CSSProperties}>
