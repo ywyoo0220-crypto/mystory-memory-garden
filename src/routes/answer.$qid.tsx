@@ -105,6 +105,9 @@ function AnswerFlow() {
   const tick = useRef<number | undefined>(undefined);
   const finishing = useRef<Promise<void> | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  /** The answer body scrolls inside its own box (the page is fixed), so a new step resets it here; window.scrollTo alone leaves it where the last step was. */
+  const body = useRef<HTMLDivElement>(null);
+  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [step]);
   const draftT = useRef<number | undefined>(undefined);
   // Read inside the recorder callback, so it is kept in a ref like the other latest values.
   const deviceName = useRef("휴대폰");
@@ -420,7 +423,7 @@ function AnswerFlow() {
       <span className="text-caption font-medium tabular-nums" aria-hidden>{step + 1} / {steps.length}</span>
       </div>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
+      <div ref={body} className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
 
       <h1 className="mt-6 font-serif text-title">{steps[step]}</h1>
       {step > 0 && <p className="mt-2 text-caption">{q.core}</p>}
