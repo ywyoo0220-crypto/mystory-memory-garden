@@ -107,7 +107,7 @@ function AnswerFlow() {
   const fileRef = useRef<HTMLInputElement>(null);
   /** The answer body scrolls inside its own box (the page is fixed), so a new step resets it here; window.scrollTo alone leaves it where the last step was. */
   const body = useRef<HTMLDivElement>(null);
-  useEffect(() => { body.current?.scrollTo({ top: 0 }); }, [step]);
+  useEffect(() => { body.current?.scrollTo?.({ top: 0 }); }, [step]);
   const draftT = useRef<number | undefined>(undefined);
   // Read inside the recorder callback, so it is kept in a ref like the other latest values.
   const deviceName = useRef("휴대폰");
