@@ -1,3 +1,4 @@
+import { isDemo } from "@/lib/demo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { hasContent, isIncomplete, useStore } from "@/lib/store";
 import { usePrefs } from "@/lib/prefs";
@@ -31,7 +32,7 @@ function My() {
     ]],
     ["보관과 보안", [
       ["/my/backup", "백업과 복원", "기기를 바꿔도 기록을 지켜요"],
-      ["/my/settings/lock", "비밀번호 잠금", pinHash ? "켜짐 · 숫자 4자리로 열어요" : "꺼짐 · 숫자 4자리로 앱을 잠가요"],
+      ["/my/settings/lock", "비밀번호 잠금", isDemo() ? "체험용 기기에서는 쓰지 않아요" : pinHash ? "켜짐 · 숫자 4자리로 열어요" : "꺼짐 · 숫자 4자리로 앱을 잠가요"],
     ]],
     ["앱 환경", [["/my/settings", "설정", `글자 ${["보통", "크게"][textSize]} · 처음 안내 · 예시 기록`]]],
   ];

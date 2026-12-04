@@ -87,7 +87,8 @@ function RootComponent() {
     if (path.startsWith("/s/")) return void document.documentElement.classList.remove("ms-pre-route", "ms-pre-launch");
     let unlocked = false;
     try { unlocked = sessionStorage.getItem("mystory.unlocked") === "1"; } catch { /* noop */ }
-    if (!unlocked && path !== "/lock" && getPrefs().pinHash) return void navigate({ to: "/lock", replace: true });
+    // Try-out devices never lock: a visitor's PIN would shut the next visitor (and staff) out.
+    if (!unlocked && path !== "/lock" && getPrefs().pinHash && !isDemo()) return void navigate({ to: "/lock", replace: true });
     // First-run onboarding, after the lock is passed.
     if (path !== "/lock" && !path.startsWith("/onboarding") && !onbDone()) navigate({ to: "/onboarding/$n", params: { n: "1" }, replace: true });
   }, [path, navigate]);

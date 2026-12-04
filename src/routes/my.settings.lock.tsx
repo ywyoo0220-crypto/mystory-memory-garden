@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { prefs, usePrefs } from "@/lib/prefs";
 import { PinPad } from "@/components/my/PinPad";
 import { SubHeader } from "@/components/my/ui";
+import { DEMO_BLOCKED, isDemo } from "@/lib/demo";
 
 export const Route = createFileRoute("/my/settings/lock")({
   head: () => ({
@@ -31,6 +32,7 @@ function LockSettings() {
   const [err, setErr] = useState<string | null>(null);
   const onDone = useCallback(
     async (p: string) => {
+      if (isDemo()) return void toast(DEMO_BLOCKED);
       if (!first) {
         setFirst(p);
         setErr(null);
@@ -51,7 +53,20 @@ function LockSettings() {
   return (
     <main className="pb-6">
       <SubHeader title="앱 잠금" onBack={goBack} />
-      {pinHash ? (
+      {isDemo() ? (
+        <div className="space-y-4 px-6">
+          <p className="text-body">체험용 기기에서는 앱 잠금을 켤 수 없어요. 다음 분도 바로 써 볼 수 있게 잠그지 않아요.</p>
+          {pinHash && (
+            <button
+              type="button"
+              className="flex h-14 w-full items-center justify-center rounded-full border border-ink text-body font-medium"
+              onClick={async () => { await prefs.setPin(null); toast("앱 잠금을 껐어요"); }}
+            >
+              앱 잠금 끄기
+            </button>
+          )}
+        </div>
+      ) : pinHash ? (
         <div className="space-y-4 px-6">
           <p className="text-body">앱 잠금이 켜져 있어요. 앱을 열 때마다 숫자 4자리를 입력해야 해요.</p>
           <button

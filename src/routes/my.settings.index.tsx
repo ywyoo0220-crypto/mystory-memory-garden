@@ -62,7 +62,7 @@ function Settings() {
           <Link to="/my/settings/lock" className={rowCls}>
             <span className="flex-1">
               <span className="block text-body font-medium">앱 잠금</span>
-              <span className="block text-caption text-muted-foreground">{pinHash ? "켜짐" : "꺼짐"}</span>
+              <span className="block text-caption text-muted-foreground">{isDemo() ? "체험용 기기에서는 쓰지 않아요" : pinHash ? "켜짐" : "꺼짐"}</span>
             </span>
             <Chevron />
           </Link>
